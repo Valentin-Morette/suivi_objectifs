@@ -4,7 +4,6 @@ export type ActivityType =
   | 'course'
   | 'velo'
   | 'renforcement'
-  | 'natation'
   | 'rando'
 
 export interface Session {

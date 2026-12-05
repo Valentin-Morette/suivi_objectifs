@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { config } from './config.js'
 import { getDbErrorMessage } from './db/dbErrors.js'
 import { pingDatabase } from './db/pool.js'
+import { gamesRouter } from './routes/games.js'
 import { goalsRouter } from './routes/goals.js'
 import { racesRouter } from './routes/races.js'
 import { statsRouter } from './routes/stats.js'
@@ -36,6 +37,7 @@ app.get('/api/health', async (_req, res) => {
 
 app.use('/api/goals', goalsRouter)
 app.use('/api/races', racesRouter)
+app.use('/api/games', gamesRouter)
 app.use('/api/stats', statsRouter)
 
 if (serveFrontend) {

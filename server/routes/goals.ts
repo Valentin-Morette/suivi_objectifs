@@ -13,7 +13,6 @@ const ACTIVITIES = [
   'course',
   'velo',
   'renforcement',
-  'natation',
   'rando',
 ] as const
 

@@ -39,13 +39,6 @@ export const ACTIVITY_CONFIG: Record<
     border: 'border-orange-500/40',
     text: 'text-orange-300',
   },
-  natation: {
-    label: 'Natation',
-    emoji: '🏊',
-    bg: 'bg-sky-500/15',
-    border: 'border-sky-500/40',
-    text: 'text-sky-300',
-  },
   rando: {
     label: 'Randonnée',
     emoji: '🥾',

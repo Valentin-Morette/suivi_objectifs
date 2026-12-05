@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { CourseKmChart } from '../components/CourseKmChart'
 import { CurrentWeekCard } from '../components/CurrentWeekCard'
 import { GlobalStatsCard } from '../components/GlobalStatsCard'
 import { WeekHistoryTable } from '../components/WeekHistoryTable'
@@ -61,6 +62,8 @@ export function DashboardPage() {
           )}
 
           <GlobalStatsCard sessions={goal.sessions} />
+
+          <CourseKmChart sessions={goal.sessions} />
 
           <WeekHistoryTable weeks={weeks} />
         </>

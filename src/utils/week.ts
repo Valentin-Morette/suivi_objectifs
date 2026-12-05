@@ -20,7 +20,10 @@ export function endOfWeek(weekStart: Date): Date {
 
 export function weekKey(date: Date): string {
   const start = startOfWeek(date)
-  return start.toISOString().slice(0, 10)
+  const y = start.getFullYear()
+  const m = String(start.getMonth() + 1).padStart(2, '0')
+  const d = String(start.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
 }
 
 export function formatWeekLabel(weekStart: Date, weekEnd: Date): string {
@@ -57,25 +60,47 @@ export function groupSessionsByWeek(
     map.set(key, list)
   }
 
-  const summaries: WeekSummary[] = []
-
-  for (const [key, weekSessions] of map) {
-    const weekStart = parseDate(key)
+  if (map.size === 0) {
+    const weekStart = startOfWeek(referenceDate)
     const weekEnd = endOfWeek(weekStart)
-    weekSessions.sort(
+    return [
+      {
+        weekKey: currentKey,
+        weekStart,
+        weekEnd,
+        label: formatWeekLabel(weekStart, weekEnd),
+        isCurrent: true,
+        sessions: [],
+        completed: 0,
+        target,
+      },
+    ]
+  }
+
+  const summaries: WeekSummary[] = []
+  let cursor = startOfWeek(parseDate([...map.keys()].sort()[0]))
+  const last = startOfWeek(referenceDate)
+
+  while (cursor.getTime() <= last.getTime()) {
+    const key = weekKey(cursor)
+    const weekSessions = [...(map.get(key) ?? [])].sort(
       (a, b) => parseDate(a.date).getTime() - parseDate(b.date).getTime(),
     )
+    const weekEnd = endOfWeek(cursor)
 
     summaries.push({
       weekKey: key,
-      weekStart,
+      weekStart: new Date(cursor),
       weekEnd,
-      label: formatWeekLabel(weekStart, weekEnd),
+      label: formatWeekLabel(cursor, weekEnd),
       isCurrent: key === currentKey,
       sessions: weekSessions,
       completed: weekSessions.length,
       target,
     })
+
+    cursor = new Date(cursor)
+    cursor.setDate(cursor.getDate() + 7)
   }
 
   summaries.sort((a, b) => b.weekStart.getTime() - a.weekStart.getTime())

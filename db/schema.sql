@@ -13,7 +13,7 @@ CREATE TABLE sessions (
   id          INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   goal_id     VARCHAR(64)  NOT NULL,
   `date`      DATE         NOT NULL,
-  activity    ENUM('badminton', 'muscu', 'course', 'velo', 'renforcement', 'natation', 'rando') NOT NULL,
+  activity    ENUM('badminton', 'muscu', 'course', 'velo', 'renforcement', 'rando') NOT NULL,
   note        TEXT,
   created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT fk_sessions_goal
@@ -49,6 +49,17 @@ CREATE TABLE social_stats (
 );
 
 CREATE INDEX idx_social_stats_day ON social_stats (recorded_on DESC);
+
+-- Jeux terminés (nom + support + completion)
+CREATE TABLE games (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name        VARCHAR(255) NOT NULL,
+  platform    VARCHAR(32)  NOT NULL,
+  completion  ENUM('any', 'full') NOT NULL DEFAULT 'any',
+  created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_games_platform_name ON games (platform ASC, name ASC);
 
 -- Objectif initial (page Sport)
 INSERT INTO goals (id, label, description, target_per_week, unit)
